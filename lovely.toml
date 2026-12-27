@@ -1,0 +1,51 @@
+[manifest]
+version = "1.0.0"
+dump_lua = false
+priority = 10
+
+[[patches]]
+[patches.pattern]
+target = "main.lua"
+pattern = "G:start_up()"
+position = "after"
+payload = '''
+local ok_bc, err_bc = pcall(function()
+    local home = os.getenv("HOME")
+    if home then
+        local path = home .. "/Library/Application Support/Balatro/Mods/BalatroCoach/coach.lua"
+        local f = io.open(path, "r")
+        if f then
+            f:close()
+            _BALATRO_COACH = dofile(path)
+        end
+    end
+end)
+if not ok_bc then
+    print("[BalatroCoach] load error: " .. tostring(err_bc))
+end
+'''
+match_indent = true
+
+[[patches]]
+[patches.pattern]
+target = "main.lua"
+pattern = "G:update(dt)"
+position = "after"
+payload = '''
+if _BALATRO_COACH and _BALATRO_COACH.update then
+    pcall(_BALATRO_COACH.update, dt)
+end
+'''
+match_indent = true
+
+[[patches]]
+[patches.pattern]
+target = "main.lua"
+pattern = "G:draw()"
+position = "after"
+payload = '''
+if _BALATRO_COACH and _BALATRO_COACH.draw then
+    pcall(_BALATRO_COACH.draw)
+end
+'''
+match_indent = true

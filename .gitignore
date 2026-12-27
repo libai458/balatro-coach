@@ -1,0 +1,15 @@
+# macOS & local artifacts
+.DS_Store
+.local/
+*.log
+*.bak.*
+luac.out
+
+# Compiled binary & local app bundle (contains game icon; build locally via ./run.sh)
+/balatro-coach
+/Balatro军师.app/
+
+# Private dev handoff notes & local config/logs
+HANDOFF.md
+.balatro-coach*.json
+.balatro-coach*.jsonl
